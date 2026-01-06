@@ -1,0 +1,53 @@
+﻿@model DAL.Models.PatientInfoDetail
+
+@{
+    ViewData["Title"] = "Cancel";
+}
+
+<h1>Cancel</h1>
+
+<h4>PatientInfoDetail</h4>
+<hr />
+
+@if (ViewBag.Message != null)
+{
+    <div>@ViewBag.Message</div>
+}
+
+@if(ViewBag.Patients!=null){
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Cancel">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ID" class="control-label"></label>
+
+                <select asp-for="ID"
+                        class="form-control"
+                        asp-items="@(new SelectList(ViewBag.Patients, "ID", "PatientName"))">
+                    <option value="">-- Select Patient --</option>
+                </select>
+
+                <span asp-validation-for="ID" class="text-danger"></span>
+            </div>
+
+     
+            <div class="form-group">
+                <input type="submit" value="Cancel" class="btn btn-primary" />
+            </div>
+        </form>
+        <span></span>
+    </div>
+</div>}
+else{
+    <div>No Patient Available</div>
+}
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
